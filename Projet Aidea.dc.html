@@ -50,6 +50,7 @@
   .nv-burger > summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e4dfd2; border-radius: 12px; background: #fff; cursor: pointer; list-style: none; }
   .nv-burger[open] > summary { background: #f7f6f4; }
   .nv-burger > summary:focus-visible { outline: 3px solid #1a7fc1; outline-offset: 2px; }
+  @media (min-width: 641px) and (max-width: 1200px) { .dm-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 28px 40px !important; } }
   @media (max-width: 640px) { .nv-desk { display: none !important; } .nv-burger { display: block; } }
 </style>
 </helmet>
@@ -106,10 +107,10 @@
   <div style="background:#B25A3C;color:#FFF8F2">
     <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(36px,4.5vw,60px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:32px">
       <h2 style="margin:0;font:600 30px/1.2 'Prompt',sans-serif;color:#FFF8F2">Ma démarche</h2>
-      <div class="mq-grid2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+      <div class="mq-grid2 dm-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FFE3D6">Mon rôle</span><span>Product designer</span></div>
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FFE3D6">Outils</span><span>Google Forms, ChatGPT, Excel, Figma, Claude Design</span></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FFE3D6">Livrables</span><span>Questionnaire, fichier Excel, analyse de données, graphiques, insights, personas, user flow, wireframes lo-fi, wireframes hi-fi et prototype</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FFE3D6">Livrables</span><span>Questionnaire, fichier Excel, analyse de données, graphiques, insights, personas, user flow, wireframes lo‑fi, wireframes hi‑fi et prototype</span></div>
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FFE3D6">Durée du projet</span><span>1 mois</span></div>
       </div>
     </div>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Prompt:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FFFFFF; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { content: ""; }
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    .mq-grid2 { grid-template-columns: 1fr !important; gap: 20px !important; }
+    .mq-compare { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .mq-compare > span { transform: rotate(90deg); }
+    .mq-pair { gap: 24px !important; }
+    .mq-contexte { grid-template-columns: 1fr !important; grid-template-areas: 'h2' 'b1' 'img' 'b2' !important; gap: 20px !important; }
+    .mq-only-label { display: block !important; }
+    .mq-mailimg { max-width: 180px !important; }
+    .mq-only-arrow { display: none !important; }
+  }
+  .toc-row::-webkit-scrollbar { display: none; }
+  .nv-burger { display: none; position: relative; }
+  .nv-burger > summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e4dfd2; border-radius: 12px; background: #fff; cursor: pointer; list-style: none; }
+  .nv-burger[open] > summary { background: #f7f6f4; }
+  .nv-burger > summary:focus-visible { outline: 3px solid #1a7fc1; outline-offset: 2px; }
+  @media (max-width: 640px) { .nv-desk { display: none !important; } .nv-burger { display: block; } }
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f1e1a"></rect><text x="50" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#f7f4ec">ET</text></svg></template>
+
+<div style="background:#FFFFFF;color:#484851;font:400 17px/1.6 'IBM Plex Sans',sans-serif">
+
+  <div data-toc-nav="" style="position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:18px clamp(24px,8vw,160px);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);font:500 13px/1 'IBM Plex Sans',sans-serif;letter-spacing:.06em">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;font-size:16px"><span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px"><svg aria-hidden="true" width="30" height="30" viewBox="-58 -60 116 124"><ellipse cx="0" cy="56" rx="50" ry="7" fill="#E2DDD0"></ellipse><rect x="24" y="-48" width="14" height="24" rx="4" fill="#D9A72E"></rect><rect x="-40" y="-8" width="80" height="60" rx="16" fill="#FFFFFF"></rect><path d="M22 -8h2a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-2z" fill="#ECE7DA"></path><path d="M-54 0Q-54-10-44-18L-8-50Q0-57 8-50L44-18Q54-10 54 0Q54 6 46 6L-46 6Q-54 6-54 0Z" fill="#F2C24B"></path><ellipse cx="-20" cy="-24" rx="12" ry="4.5" transform="rotate(-42 -20 -24)" fill="#F8DD8E"></ellipse><path d="M-8 52v-20a10 10 0 0 1 20 0v20z" fill="#8A5B00"></path><circle cx="-25" cy="26" r="7" fill="#9CD0F5"></circle></svg></span>Accueil</a>
+    <div class="nv-desk" style="display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px;color:#544f45;font-size:16px">
+      <details style="position:relative">
+        <summary style="cursor:pointer;color:inherit;list-style:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px"><svg aria-hidden="true" width="30" height="30" viewBox="-58 -60 116 124" style="flex:none"><ellipse cx="0" cy="56" rx="34" ry="7" fill="#E2DDD0"></ellipse><g transform="translate(0 -4) rotate(38)"><rect x="-14" y="-54" width="28" height="20" rx="7" fill="#F3B5BF"></rect><rect x="-14" y="-40" width="28" height="10" fill="#ECE7DA"></rect><rect x="-14" y="-31" width="28" height="56" fill="#F2C24B"></rect><rect x="4" y="-31" width="10" height="56" fill="#D9A72E"></rect><rect x="-10" y="-31" width="5" height="56" fill="#F8DD8E"></rect><path d="M-14 25L0 54L14 25Z" fill="#F5E3C0"></path><path d="M-5.300 43L0 54L5.300 43Z" fill="#8A5B00"></path></g></svg>Projets ▾</summary>
+        <div style="position:absolute;top:38px;left:0;background:#fff;border:1px solid #e4dfd2;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 24px rgba(31,30,26,.12);z-index:30;min-width:190px;font:500 13px/1.4 'IBM Plex Sans',sans-serif">
+          <details style="display:block">
+            <summary style="cursor:pointer;list-style:none;padding:8px 10px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap" style-hover="background:#f7f6f4"><span>Google UX Design</span><span style="font-size:18px;line-height:1;color:#7a7466">▾</span></summary>
+            <div style="display:flex;flex-direction:column;gap:2px;margin:2px 0 4px 10px;padding-left:8px;border-left:1px solid #e4dfd2">
+              <a href="Projet Aidea.dc.html" style="padding:6px 10px;border-radius:6px;display:block;white-space:nowrap" style-hover="background:#f7f6f4">Aidéa</a>
+              <a href="Projet Eparneo.dc.html" style="padding:6px 10px;border-radius:6px;display:block;white-space:nowrap" style-hover="background:#f7f6f4">Eparneo</a>
+            </div>
+          </details>
+          <a href="Projet Henrri.dc.html" style="padding:8px 10px;border-radius:6px;display:block" style-hover="background:#f7f6f4">Henrri.com</a>
+          <a href="Projet Hazi Comores.dc.html" style="padding:8px 10px;border-radius:6px;display:block" style-hover="background:#f7f6f4">Hazi Comores</a>
+        </div>
+      </details>
+      <a href="A propos.dc.html" style="white-space:nowrap;display:inline-flex;align-items:center;gap:8px"><svg aria-hidden="true" width="30" height="30" viewBox="-58 -60 116 124" style="flex:none"><ellipse cx="0" cy="56" rx="40" ry="7" fill="#E2DDD0"></ellipse><path d="M-30 40V28Q-30 2 0 2Q30 2 30 28V40Q30 52 18 52H-18Q-30 52-30 40Z" fill="#F2C24B"></path><path d="M12 52h6q12 0 12-12V28q0-14-8-21q-4 20-10 45z" fill="#D9A72E"></path><circle cx="-21" cy="-36" r="12" fill="#3E2A1F"></circle><circle cx="-7" cy="-45" r="13" fill="#3E2A1F"></circle><circle cx="9" cy="-45" r="13" fill="#3E2A1F"></circle><circle cx="22" cy="-35" r="12" fill="#3E2A1F"></circle><circle cx="-27" cy="-21" r="9" fill="#3E2A1F"></circle><circle cx="27" cy="-21" r="9" fill="#3E2A1F"></circle><circle cx="0" cy="-20" r="23" fill="#C99068"></circle><circle cx="-9" cy="-20" r="3.200" fill="#2A1C14"></circle><circle cx="9" cy="-20" r="3.200" fill="#2A1C14"></circle><circle cx="-16" cy="-11" r="4.500" fill="#E2826E"></circle><circle cx="16" cy="-11" r="4.500" fill="#E2826E"></circle><path d="M-5 -10Q0 -5 5 -10" fill="none" stroke="#2A1C14" stroke-width="2.600" stroke-linecap="round"></path></svg>À propos</a>
+      <a href="Contact.dc.html" style="white-space:nowrap;display:inline-flex;align-items:center;gap:8px"><svg aria-hidden="true" width="30" height="30" viewBox="-58 -60 116 124" style="flex:none"><ellipse cx="0" cy="56" rx="46" ry="7" fill="#E2DDD0"></ellipse><g transform="rotate(-6)"><rect x="-48" y="-28" width="96" height="68" rx="13" fill="#FFF6E6"></rect><path d="M30 40h5a13 13 0 0 0 13-13V-15a13 13 0 0 0-6-11q-2 40-12 66z" fill="#F0E0C4"></path><path d="M-48 -15a13 13 0 0 1 13-13H35a13 13 0 0 1 13 13L7 14Q0 19 -7 14Z" fill="#F2C24B"></path><ellipse cx="-22" cy="-18" rx="13" ry="4" fill="#F8DD8E"></ellipse><circle cx="0" cy="14" r="8" fill="#E8785A"></circle></g></svg>Contact</a>
+    </div>
+    <details class="nv-burger"><summary aria-label="Ouvrir le menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f1e1a" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div style="position:absolute;top:52px;right:0;z-index:40;min-width:230px;box-sizing:border-box;background:#fff;border:1px solid #e4dfd2;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;box-shadow:0 16px 32px rgba(31,30,26,.16);font:500 16px/1.3 'IBM Plex Sans',sans-serif;letter-spacing:0;color:#1f1e1a"><span style="padding:8px 12px 4px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a7466">Projets</span><a href="Projet Aidea.dc.html" style="padding:11px 12px;border-radius:8px;display:block;white-space:nowrap;color:#1f1e1a" style-hover="background:#f7f6f4">Aidéa</a><a href="Projet Eparneo.dc.html" style="padding:11px 12px;border-radius:8px;display:block;white-space:nowrap;color:#1f1e1a" style-hover="background:#f7f6f4">Eparneo</a><a href="Projet Henrri.dc.html" style="padding:11px 12px;border-radius:8px;display:block;white-space:nowrap;color:#1f1e1a" style-hover="background:#f7f6f4">Henrri.com</a><a href="Projet Hazi Comores.dc.html" style="padding:11px 12px;border-radius:8px;display:block;white-space:nowrap;color:#1f1e1a" style-hover="background:#f7f6f4">Hazi Comores</a><div aria-hidden="true" style="height:1px;background:#e4dfd2;margin:6px 4px"></div><a href="A propos.dc.html" style="padding:11px 12px;border-radius:8px;display:block;white-space:nowrap;color:#1f1e1a" style-hover="background:#f7f6f4">À propos</a><a href="Contact.dc.html" style="padding:11px 12px;border-radius:8px;display:block;white-space:nowrap;color:#1f1e1a" style-hover="background:#f7f6f4">Contact</a></div></details>
+    <div style="flex:0 0 auto;box-sizing:border-box;width:calc(100% + 2 * clamp(24px,8vw,160px));min-width:0;max-width:none;position:relative;margin:-2px calc(-1 * clamp(24px,8vw,160px)) -18px;border-top:1px solid #eee8d8;border-bottom:1px solid #e4dfd2;background:#fff;letter-spacing:0">
+      <div class="toc-row" ref="{{ tocRow }}" style="position:relative;min-width:0;display:flex;gap:6px;padding:10px clamp(24px,8vw,160px);white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y">
+        <sc-for list="{{ tocItems }}" as="c" hint-placeholder-count="8">
+          <a href="#" onClick="{{ c.go }}" style="{{ c.chip }}">{{ c.n }} · {{ c.s }}</a>
+        </sc-for>
+      </div>
+      <div style="{{ tocProg }}"></div>
+    </div>
+  </div>
+
+
+  <div style="background:#EAF3FA;color:#1f1e1a">
+    <div data-reveal="" class="mq-grid2" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(40px,5vw,72px) clamp(24px,8vw,160px) clamp(48px,5.5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center">
+      <div style="min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px"><h1 style="margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Prompt',sans-serif"><span style="font-weight:700;font-size:clamp(40px,5.2vw,72px);line-height:1.02;color:#14507A">Henrri.com</span><span aria-hidden="true" style="font-weight:600;font-size:clamp(28px,3.2vw,44px);line-height:1;color:#14507A">-</span><span style="font-weight:500;font-size:clamp(22px,2.4vw,34px);line-height:1.2;color:#1670AC">refonte de la page d'accueil</span></h1></div>
+      <div style="min-width:0"><img src="assets/henrri-v2-hero-new.png" alt="Page d'accueil de Henrri.com après refonte" style="width:100%;height:auto;display:block"></div>
+    </div>
+  </div>
+
+  <div id="contexte-stage" style="background:#FFFFFF;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:0"><div style="min-width:0;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Contexte et cadrage du stage</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Afin de bénéficier d'une expérience plus approfondie dans le domaine de l'UX-UI, j'ai effectué des recherches sur les personnes en freelance actuellement dans ce domaine, et j'ai contacté Marine DELOUHANS par mail afin de savoir si mon projet de réaliser un stage l'intéresserait.</p>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">À la suite de plusieurs échanges par mail et par téléphone, nous avons pu convenir d'une semaine de stage à effectuer à distance en réalisant 2 exercices :</p>
+<ul style="margin:0;padding-left:20px;color:#413d35;font-size:17px;line-height:1.65">
+        <li>Reproduire la page d'accueil de Airbnb en utilisant l'inspecteur pour avoir exactement les mêmes espacements et mise en page.</li>
+        <li>Faire l'analyse du site de facturation Henrri ainsi que sa refonte visuelle.</li>
+      </ul></div>
+<div style="min-width:0;display:flex;justify-content:center"><img src="assets/henrri-email-contexte.png" alt="Mail envoyé à Marine Delouhans pour proposer le stage" style="width:100%;max-width:210px;height:auto;display:block"></div></div>
+    </div>
+  </div>
+
+  <div id="analyse-existante" style="background:#f7f4ec;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Étape 1 : Analyse de l'identité visuelle existante</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:12px"><div style="min-width:0"><img src="assets/henrri-analyse-identite.jpg" alt="Recherches et observations sur le logo, les couleurs, la typographie, l'iconographie, la mise en page et le style graphique" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);"></div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:justify;hyphens:manual">J'ai commencé ma réflexion par l'analyse de l'identité visuelle existante en regardant le logo, les couleurs, la typographie, l'iconographie, la mise en page et le style graphique. J'en ai conclu que les couleurs étaient attrayantes ce qui donnait envie de rester sur le site. A l'arrivée sur le site le bleu en tant que couleur de fond attirait l'œil de l'utilisateur. Selon moi, un des éléments à améliorer était notamment le contenu général car trop important. Pour avoir un meilleur <b>taux de visite</b> sur la page, il faudrait avoir toutes les informations importantes au-dessus de la <b>ligne de flottaison</b>. La <b>homepage</b> est relativement longue, ce qui doit engendrer un <b>taux de scroll</b> plutôt faible. Enfin il y avait selon moi la possibilité d'améliorer les visuels pour donner un design plus moderne au site, notamment en changeant simplement les cards par des bords ronds.</p></div></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(40px,4.5vw,60px)">
+      <div style="display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:18px;padding:clamp(18px,2.2vw,28px);box-shadow:0 10px 30px rgba(31,30,26,.06)"><span style="font:600 13px/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#14507A">Valeurs qui ressortent sur le site</span><ul style="margin:0;padding-left:20px;color:#413d35;font-size:17px;line-height:1.65"><li>Aider les TPE et PME gratuitement</li><li>L'entraide</li></ul></div>
+      <div style="display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:18px;padding:clamp(18px,2.2vw,28px);box-shadow:0 10px 30px rgba(31,30,26,.06)"><span style="font:600 13px/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#14507A">Positionnement</span><ul style="margin:0;padding-left:20px;color:#413d35;font-size:17px;line-height:1.65"><li>Être accessible à tous (gratuité)</li><li>N'avoir aucune limite</li><li>Ton neutre (sauf si le robot parle, plus amical)</li></ul></div>
+    </div>
+    </div>
+  </div>
+
+  <div id="analyse-concurrentielle" style="background:#FFFFFF;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Analyse concurrentielle</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Après avoir analyser l'aspect visuel du site j'ai réalisé une analyse concurrentiel direct.</p>
+<div style="overflow-x:auto;border:1px solid #d9e3ea;border-radius:18px;box-shadow:0 14px 40px rgba(20,80,122,.10)">
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px">
+        <thead>
+          <tr style="background:#EAF3FA">
+            <th style="text-align:left;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2"></th>
+            <th style="text-align:left;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2">Esthétique</th>
+            <th style="text-align:left;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2">Prix</th>
+            <th style="text-align:left;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2">Clarté du produit vendu</th>
+            <th style="text-align:left;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2">Nbre CTA</th>
+            <th style="text-align:left;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2">Contenu</th>
+            <th style="text-align:center;padding:12px 14px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#544f45;border-bottom:1px solid #e4dfd2;border-left:1px solid #e4dfd2">Classement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Henrri</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Vieux, pas interactif</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Gratuit</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Oui</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">4</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Très chargé</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">5</td></tr>
+          <tr style="background:#f6f9fc"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Indy</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Épuré et lumineux</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Gratuit pour la facturation, gamme compta</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Oui</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">3</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Pas trop long</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">1</td></tr>
+          <tr style="background:#fff"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Abby</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Épuré et lumineux</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Plusieurs offres</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Oui</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">2</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Taille parfaite pour du contenu</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">2</td></tr>
+          <tr style="background:#f6f9fc"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Zervant</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Aéré</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Gratuit</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Non</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">2</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Trop succinct</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">6</td></tr>
+          <tr style="background:#fff"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Mistral</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Brouillon</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Ne sais pas</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Non</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">0</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Trop peu d'informations</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">9</td></tr>
+          <tr style="background:#f6f9fc"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Pennylane</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Aéré et lumineux</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Plusieurs offres</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Oui</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">5</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Taille parfaite pour du contenu</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">3</td></tr>
+          <tr style="background:#fff"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Tiime</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Clair, coloré, aéré</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Pas totalement gratuit (compte pro)</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Oui</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">7</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Trop de contenu (surtout FAQ)</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">4</td></tr>
+          <tr style="background:#f6f9fc"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a;border-bottom:1px solid #eee8d8">Qonto</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Moderne</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Non</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Bof</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">3</td><td style="padding:12px 14px;color:#413d35;border-bottom:1px solid #eee8d8">Trop de contenu (surtout FAQ)</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-bottom:1px solid #eee8d8;border-left:1px solid #eee8d8">7</td></tr>
+          <tr style="background:#fff"><td style="padding:12px 14px;font-weight:600;color:#1f1e1a">Stripe</td><td style="padding:12px 14px;color:#413d35">Moderne</td><td style="padding:12px 14px;color:#413d35">???</td><td style="padding:12px 14px;color:#413d35">Bof</td><td style="padding:12px 14px;color:#413d35">3</td><td style="padding:12px 14px;color:#413d35">Trop de contenu</td><td style="padding:12px 14px;text-align:center;font-weight:700;color:#14507A;border-left:1px solid #eee8d8">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:clamp(40px,4.5vw,60px)"><p style="margin:0;font:600 22px/1.2 'Prompt',sans-serif;color:#14507A">Voici ma synthèse :</p><div class="mq-grid2" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start"><div style="min-width:0;display:flex;flex-direction:column;gap:12px;background:#EAF3FA;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><span aria-hidden="true" style="font:700 22px/1 'Prompt',sans-serif;color:#1a7fc1">01</span><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Le site Henrri présente une identité visuelle globalement attractive, avec des couleurs engageantes et un fond bleu qui capte efficacement l'attention de l'utilisateur dès l'arrivée. Cependant, malgré cet aspect positif, l'expérience utilisateur est freinée par un contenu trop chargé. La homepage, relativement longue, peut limiter le taux de scroll et donc la découverte des informations clés. Une simplification et une hiérarchisation plus claire du contenu permettraient de mieux guider l'utilisateur.</p></div><div style="min-width:0;display:flex;flex-direction:column;gap:12px;background:#EAF3FA;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><span aria-hidden="true" style="font:700 22px/1 'Prompt',sans-serif;color:#1a7fc1">02</span><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Le positionnement du produit (gratuité, aide aux TPE/PME, accessibilité totale) est pertinent et fort. Il gagnerait toutefois à être davantage mis en avant de manière immédiate et concise. Le site manque de modernité dans ses éléments visuels. Une évolution vers un design plus actuel (cartes plus aérées, bords arrondis, meilleure hiérarchie visuelle) améliorerait la perception globale.</p></div><div style="min-width:0;display:flex;flex-direction:column;gap:12px;background:#EAF3FA;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><span aria-hidden="true" style="font:700 22px/1 'Prompt',sans-serif;color:#1a7fc1">03</span><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Il est impératif de mettre en avant la facturation electronique disponible car la plupart des concurrents le mentionne explicitement à l'aide de visuels. Le ton neutre du produit est cohérent avec la cible mais pourrait être légèrement plus chaleureux pour renforcer l'engagement. En conclusion, Henrri dispose de bases solides mais doit optimiser la clarté, la concision et la modernité de son interface. Ces améliorations permettraient d'augmenter l'engagement utilisateur et la compréhension rapide de la proposition de valeur.</p></div></div></div>
+    </div>
+  </div>
+
+  <div id="refonte-identite" style="background:#f7f4ec;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:0"><div style="min-width:0;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Etape 2 : refonte de l'identité visuelle</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Avant de passer à la refonte de l'identité visuelle je me suis posé plusieurs questions :</p>
+<div style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><ul style="margin:0;padding-left:20px;color:#413d35;font-size:17px;line-height:1.9">
+      <li>Doit-on moderniser le logo ? <span style="color:#1e7a34;font-weight:600">NON</span></li>
+      <li>Faut-il revoir la palette de couleurs ? <span style="color:#b3261e;font-weight:600">OUI</span></li>
+      <li>Une nouvelle typographie est-elle nécessaire ? <span style="color:#b3261e;font-weight:600">OUI</span></li>
+      <li>L'iconographie doit-elle être retravaillée ? <span style="color:#b3261e;font-weight:600">OUI</span></li>
+      <li>Création des nouveaux éléments graphiques <span style="color:#b3261e;font-weight:600">OUI</span></li>
+    </ul></div></div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Suite à ça j'ai décidé de réaliser un moodboard. J'ai utilisé Dribble, Pexels ou encore Behance pour chercher mes inspirations.</p>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Ce qui pour moi devait ressortir du moodboard était les mots :</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+      <span style="background:#dbe9f0;border:1px solid #c3dbe6;border-radius:999px;padding:8px 16px;font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1f1e1a">Épuré sobre</span>
+      <span style="background:#fbe2d8;border:1px solid #f3c9b8;border-radius:999px;padding:8px 16px;font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1f1e1a">Accessible</span>
+      <span style="background:#e4e9d6;border:1px solid #d3dcbb;border-radius:999px;padding:8px 16px;font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1f1e1a">Tranquillité</span>
+      <span style="background:#f3ecd9;border:1px solid #e6d9b8;border-radius:999px;padding:8px 16px;font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1f1e1a">Pratique</span>
+      <span style="background:#dfe3ee;border:1px solid #c7cde3;border-radius:999px;padding:8px 16px;font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1f1e1a">Premium / classe</span>
+      <span style="background:#f6dde6;border:1px solid #edc3d3;border-radius:999px;padding:8px 16px;font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1f1e1a">Couleurs pastelles</span>
+    </div></div></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,4.5vw,60px)"><div style="min-width:0"><img src="assets/henrri-moodboard.png" alt="Moodboard d'inspiration (Dribbble, Pexels, Behance)" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);"></div>
+<div style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:center">Initialement, je souhaitais m'orienter vers ce genre de palettes de couleurs</p>
+<img src="assets/henrri-palette-initiale-transparent.png" alt="Palette de couleurs initiale envisagée" style="width:100%;max-width:220px;height:auto;display:block;margin:0 auto"></div></div>
+    </div>
+  </div>
+
+  <div id="design-initial" style="background:#FFFFFF;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Le design initiale de la marque</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:12px"><div style="min-width:0"><div style="position:relative;width:100%;aspect-ratio:943/437;overflow:hidden;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 12px 32px rgba(31,30,26,.12);background:#1a7fc1">
+        <video data-rate="1.5" src="assets/henrri-site-actuel.mp4" muted="" loop="" playsinline="" preload="auto" style="position:absolute;left:0;top:0;width:101.8%;height:auto;margin-top:-7.21%;display:block"></video>
+      </div></div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px"><div style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px;background:#EAF3FA;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:justify;hyphens:manual">On peut constater qu'il y a beaucoup d'informations, la facturation électronique n'est que très peu mise en avant et il y a des informations coupées sous la ligne de flottaison.</p></div>
+<div style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px;background:#EAF3FA;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:justify;hyphens:manual">Comme on peut le constater sur la maquette ci-dessus, il y a beaucoup d'informations sur les cartes de "features" concernant la solution et notamment vers la fin du site web. Afin de rendre l'expérience utilisateur sur le site plus agréable, j'ai fait le choix de réduire des sections qui pourront être redéplacées dans d'autres onglets spécifiques du site.</p></div></div></div>
+    </div>
+  </div>
+
+  <div id="refonte-hero" style="background:#EAF3FA;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Refonte du hero</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:12px"><div style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:justify;hyphens:manual">La facturation électronique étant un point essentiel de ce que peut offrir le logiciel Henrri, j'ai fait le choix de le mettre en avant sur la page, pour que les clients puissent voir sans scroller leur écran, l'information dont ils ont besoin.</p>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:justify;hyphens:manual">Avec ce nouveau visuel on peut constater que maintenant les deux pages ont été synthétisées pour ne faire plus qu'un contenu clair.</p></div>
+<div style="min-width:0"><img src="assets/henrri-site-part1.png" alt="Section supérieure de la page d'accueil originale" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);"></div></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,4.5vw,60px)"><div style="min-width:0"><img src="assets/henrri-mockup-homepage2.png" alt="Maquette du nouveau hero avec facturation électronique" style="width:100%;height:auto;display:block"></div>
+<div style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:18px;padding:clamp(18px,2.2vw,28px)"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty;text-align:justify;hyphens:manual">Nous avons maintenant un titre qui permet de savoir en une seule lecture ce que propose le logiciel, accompagné de 2 CTA qui invitent à l'action. Nous retrouvons ensuite un visuel de ce que propose le logiciel Henrri ainsi qu'une grande bannière qui met en avant la facturation électronique, obligatoire dès septembre 2026.</p></div></div>
+    </div>
+  </div>
+
+  <div id="refonte-features" style="background:#FFFFFF;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Refonte des cartes de fonctionnalités</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:0"><div style="min-width:0;display:flex;flex-direction:column;gap:16px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">L'écran qui présente les différentes fonctionnalités du logiciel est un point intéressant mais il y a beaucoup d'informations dans chaque carte, ce qui peut perdre l'utilisateur. On peut constater qu'il y a en moyenne 5 à 6 puces par carte alors que la norme UX-UI est de 2 à 4 puces.</p></div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">En naviguant sur le site j'ai pu aussi constater que certains mots renvoyaient sur des liens cliquables mais ils n'étaient pas mis en avant donc le consommateur ne peut pas savoir qu'il y a des redirections.</p></div></div>
+<div data-reveal="" class="mq-compare" style="opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:14px;align-items:center;margin-top:clamp(40px,4.5vw,60px)">
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#dfe5e8;color:#1f1e1a;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Avant</span><img src="assets/henrri-features-avant-v2.png" alt="Cartes de fonctionnalités avant refonte" style="width:100%;display:block"></div>
+      <span style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#1a7fc1;color:#fff;font:700 22px/1 'IBM Plex Sans',sans-serif;justify-self:center">→</span>
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#14507A;color:#fff;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Après</span><img src="assets/henrri-features-apres-v2.png" alt="Cartes de fonctionnalités après refonte" style="width:100%;display:block"></div>
+    </div>
+<div style="margin-top:clamp(40px,4.5vw,60px)"><div style="border-left:5px solid #1a7fc1;background:#EAF3FA;border-radius:0 16px 16px 0;padding:18px 22px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Sur cette nouvelle version j'ai fait le choix de réduire les puces en les regroupant par mot clé afin d'en obtenir 4 en moyenne par carte. J'ai fait le choix de souligner tous les contenus qui renvoyaient vers des liens d'autres pages du site internet. Les titres de section ont été mis en minuscule afin de faciliter la lecture de tous les utilisateurs. Pour finir j'ai remplacé les images par des pictogramme plus moderne et coloré.</p></div></div>
+    </div>
+  </div>
+
+  <div id="refonte-quisuisje" style="background:#f7f4ec;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Refonte de la section « Qui suis-je&nbsp;»</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:0"><div style="min-width:0;display:flex;flex-direction:column;gap:16px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Pour cette section j'ai enlevé la partie sur les ambitions de l'entreprise car elle est relativement longue, avec une police petite.<br>Cela n'apporte pas forcément de plus-value à l'utilisateur qui est sur le site car la partie se trouve en bas de la page du site web. Les données de scroll montrent une diminution progressive de la visibilité à mesure que l'on descend dans la page : environ 50 % des utilisateurs atteignent 1 500 px sur les pages de contenu.</p></div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:16px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">J'ai fait le choix de ne pas modifier le contenu écrit par Henrri mais par contre de redesigner les cartes afin d'avoir une lecture plus fluide.</p></div></div>
+<div data-reveal="" class="mq-compare" style="opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:14px;align-items:center;margin-top:clamp(40px,4.5vw,60px)">
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#dfe5e8;color:#1f1e1a;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Avant</span><img src="assets/henrri-quisuisje-avant.png" alt="Section Qui suis-je avant refonte" style="width:100%;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);display:block"></div>
+      <span style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#1a7fc1;color:#fff;font:700 22px/1 'IBM Plex Sans',sans-serif;justify-self:center">→</span>
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#14507A;color:#fff;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Après</span><img src="assets/henrri-quisuisje-apres.png" alt="Section Qui suis-je après refonte" style="width:100%;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);display:block"></div>
+    </div>
+    </div>
+  </div>
+
+  <div id="refonte-avis" style="background:#FFFFFF;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Refonte des avis et du footer</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">L'ancien visuel montre une section de commentaires assez sommaire. On retrouve aussi une zone de texte très importante et le footer.</p>
+<div data-reveal="" class="mq-compare" style="opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:14px;align-items:start;margin-top:24px">
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#dfe5e8;color:#1f1e1a;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Avant</span><img src="assets/henrri-avis-avant-collage.png" alt="Section avis et footer avant refonte" style="width:100%;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);margin:0 auto;display:block"></div>
+      <span style="align-self:center;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#1a7fc1;color:#fff;font:700 20px/1 'IBM Plex Sans',sans-serif;justify-self:center;text-align:center">→</span>
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#14507A;color:#fff;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Après</span><img src="assets/henrri-avis-footer-apres-v3.png" alt="Section avis et footer après refonte" style="width:100%;border-radius:16px;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,80,122,.16);display:block"></div>
+    </div>
+<div style="margin-top:clamp(40px,4.5vw,60px)"><div style="border-left:5px solid #1a7fc1;background:#EAF3FA;border-radius:0 16px 16px 0;padding:18px 22px"><p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">Pour rendre ce visuel plus moderne j'ai décidé de réutiliser un gradient de bleu ainsi que les informations que l'on retrouvait sur la homepage concernant le « rejoignez nous […] » et les chiffres des avis Google ainsi que le taux de disponibilités. Replacer ces informations ici avait pour moi plus de sens afin de rendre encore plus crédible la zone des commentaires. Le CTA a été aussi légèrement modifié par sa couleur et par ces bords plus arrondis.&nbsp;<br data-om-id="16f532f6:250">J'ai fait le choix de supprimer toute la zone de texte que l'utilisateur ne prend jamais le temps de lire, car trop conséquente et placée trop bas sur la homepage.</p></div></div>
+    </div>
+  </div>
+
+  <div id="version-finale" style="background:#14507A;color:#fff">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#fff">Aperçu avant/après de la maquette complète</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#7CC0EE;margin-top:-8px"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start;width:100%;max-width:none;margin:12px 0 0">
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Avant</span>
+        <div style="position:relative;width:100%;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.35);box-shadow:0 24px 60px rgba(0,0,0,.30);aspect-ratio:943/437;background:#1a7fc1">
+          <video data-rate="1.5" src="assets/henrri-site-actuel.mp4" muted="" loop="" playsinline="" preload="auto" style="position:absolute;left:0;top:0;width:101.8%;height:auto;margin-top:-7.21%;display:block"></video>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0"><span style="align-self:flex-start;padding:8px 16px;border-radius:999px;background:#fff;color:#14507A;font:700 14px/1 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase">Après</span>
+        <div style="position:relative;width:100%;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.35);box-shadow:0 24px 60px rgba(0,0,0,.30);aspect-ratio:943/437;background:#fff">
+          <video data-rate="1" src="assets/henrri-site-nouveau.mp4" muted="" loop="" playsinline="" preload="auto" style="position:absolute;left:0;top:0;width:172.35%;max-width:none;height:auto;margin-left:-35.55%;margin-top:-12.03%;display:block"></video>
+        </div>
+        <a href="https://www.figma.com/proto/FTVrcLmVUtmxgsW9O8qwkx/Pr%C3%A9sentation-Henrri?node-id=1-263&amp;viewport=-271%2C273%2C0.25&amp;t=5PTBv5mcEs08R1eI-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:12px 20px;border-radius:999px;background:#fff;color:#14507A;font:600 14px/1 'IBM Plex Sans',sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:#DCEBF6">Voir la maquette hi-fi sur Figma</a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div id="deux-versions" style="background:#f7f4ec;color:#1f1e1a">
+    <div data-reveal="" style="box-sizing:border-box;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),filter .35s cubic-bezier(.2,.7,.2,1);padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px);display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font:600 clamp(28px,3vw,38px)/1.15 'Prompt',sans-serif;color:#14507A">Deux versions finales</h2><div aria-hidden="true" style="width:64px;height:4px;border-radius:2px;background:#1a7fc1;margin-top:-8px"></div>
+<p style="margin:0;color:#413d35;font-size:17px;line-height:1.65;text-wrap:pretty">J'ai fait le choix de proposer 2 versions différentes concernant la refonte du site Henrri afin d'apporter une version qui se rapproche en termes de direction artistique des couleurs du site original, et ensuite pour proposer une seconde version différente avec mes propres idées.</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:clamp(40px,4.5vw,60px)">
+      <span style="font:600 22px/1.2 'Prompt',sans-serif;color:#14507A">Version numéro 2 :</span>
+      <p style="margin:0;color:#413d35;font-size:17px;text-wrap:pretty">Pour cette 2e version j'ai cherché à mettre en avant le côté humain que j'avais ressenti comme valeur à la lecture du site web.</p>
+      <div class="mq-grid2" style="display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:center;margin:20px 0">
+        <p style="margin:0;box-sizing:border-box;color:#413d35;font-size:17px;line-height:1.8;text-align:justify;hyphens:manual">J'ai choisi la couleur jaune car en UX elle représente notamment l'énergie et le dynamisme. Comme pour la version numéro une j'ai fait le choix de regrouper toutes les informations essentielles sur la homepage au-dessus de la ligne de flottaison. On y retrouve un texte qui permet de savoir la fonctionnalité du logiciel ainsi qu'un CTA pour souscrire et la mise en avant de la facturation électronique.</p>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+          <img src="assets/henrri-v2-hero-new.png" alt="Hero de la version 2 — orange, illustration humaine" style="width:100%;display:block">
+          
+        </div>
+      </div>
+      <p style="margin:0;color:#413d35;font-size:17px;text-wrap:pretty">La structure du site reste la même que la version numéro une en étant plus épurée que la version originale.</p>
+      <div class="mq-grid2" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:clamp(24px,4vw,64px);align-items:center">
+        <div style="box-sizing:border-box;width:100%"><div style="position:relative;width:100%;aspect-ratio:1200/736;overflow:hidden">
+          <video data-rate="1.5" data-restart="" data-threshold="0.6" src="assets/henrri-site-v2-sans-fond.mp4" muted="" loop="" playsinline="" preload="auto" aria-label="Version 2 complète — page d'accueil Henrri redesignée en jaune/orange" style="width:100%;height:auto;display:block"></video></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;color:#413d35;font-size:17px;text-wrap:pretty">Les touches de couleur jaune permettent de mettre en avant les différents CTA ainsi que les 6 onglets de fonctionnalité et des mots clés qui vont permettre cibler qui est Henrri.</p>
+          <p style="margin:0;color:#413d35;font-size:17px;text-wrap:pretty">Comme énoncé précédemment j'ai décidé de mettre plusieurs personnages pour avoir ce côté plus « humain » que l'on retrouve sur le site web initial mais qui n'est montré malheureusement que par le petit robot.</p>
+        </div>
+      </div>
+      <a href="https://www.figma.com/proto/FTVrcLmVUtmxgsW9O8qwkx/Pr%C3%A9sentation-Henrri?node-id=7-44&amp;viewport=453%2C25%2C0.1&amp;t=Q21SlwvhENYT242K-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=7%3A43" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:12px 20px;border-radius:999px;background:#F5A623;color:#1f1e1a;font:500 14px/1 'IBM Plex Sans',sans-serif;text-decoration:none;white-space:nowrap" style-hover="background:#E0921A">Voir la maquette hi-fi sur Figma</a>
+    </div>
+    </div>
+  </div>
+
+
+  <div style="box-sizing:border-box;max-width:1600px;margin-left:auto;margin-right:auto;padding:clamp(48px,5.5vw,76px) clamp(24px,8vw,160px) 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:500 13px/1 'IBM Plex Sans',sans-serif">
+    <a href="Projet Eparneo.dc.html">← Projet précédent : Eparneo</a>
+    <a href="Projet Hazi Comores.dc.html">Projet suivant : Hazi Comores →</a>
+  </div>
+
+  <div style="background:#1f1e1a;color:#e7e3d8;margin-top:56px">
+    <div style="box-sizing:border-box;max-width:1600px;margin-left:auto;margin-right:auto;padding:56px clamp(24px,8vw,160px) 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:340px">
+        <span style="font:400 30px/1 'Instrument Serif',serif;color:#f7f4ec">Emma Thelineau</span>
+        <p style="margin:0;color:#a9a394;font-size:14px;text-wrap:pretty">Ouverte aux opportunités en région parisienne comme à distance.</p>
+      </div>
+      <div style="display:flex;gap:56px;flex-wrap:wrap;font:500 13px/1 'IBM Plex Sans',sans-serif">
+        <div style="display:flex;flex-direction:column;gap:10px;color:#a9a394"><span style="color:#fff">Navigation</span><a href="Home.dc.html" style="color:#fff">Accueil</a><details style="position:relative;color:#fff">
+          <summary style="cursor:pointer;color:inherit;list-style:none;white-space:nowrap">Projets ▾</summary>
+          <div style="position:absolute;bottom:26px;left:0;background:#fff;color:#1f1e1a;border:1px solid #e4dfd2;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 24px rgba(0,0,0,.28);z-index:30;min-width:190px;font:500 13px/1.4 'IBM Plex Sans',sans-serif">
+            <details style="display:block">
+              <summary style="cursor:pointer;list-style:none;padding:8px 10px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap" style-hover="background:#f7f6f4"><span>Google UX Design</span><span style="font-size:18px;line-height:1;color:#7a7466">▾</span></summary>
+              <div style="display:flex;flex-direction:column;gap:2px;margin:2px 0 4px 10px;padding-left:8px;border-left:1px solid #e4dfd2">
+                <a href="Projet Aidea.dc.html" style="padding:6px 10px;border-radius:6px;display:block;white-space:nowrap" style-hover="background:#f7f6f4">Aidéa</a>
+                <a href="Projet Eparneo.dc.html" style="padding:6px 10px;border-radius:6px;display:block;white-space:nowrap" style-hover="background:#f7f6f4">Eparneo</a>
+              </div>
+            </details>
+            <a href="Projet Henrri.dc.html" style="padding:8px 10px;border-radius:6px;display:block" style-hover="background:#f7f6f4">Henrri.com</a>
+            <a href="Projet Hazi Comores.dc.html" style="padding:8px 10px;border-radius:6px;display:block" style-hover="background:#f7f6f4">Hazi Comores</a>
+          </div>
+        </details><a href="Contact.dc.html" style="color:#fff">Contact</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px;color:#a9a394"><span style="color:#fff">Liens</span><a href="https://www.linkedin.com/in/emma-thelineau-148a9a197/" target="_blank" rel="noopener" style="color:#fff">LinkedIn</a><a href="assets/CV_product_designer_Emma-Thelineau.pdf" target="_blank" rel="noopener" style="color:#fff">CV (PDF)</a></div>
+      </div>
+    </div>
+    <div style="box-sizing:border-box;max-width:1600px;margin-left:auto;margin-right:auto;padding:20px clamp(24px,8vw,160px) 32px;border-top:1px solid rgba(247,244,236,.12);font:500 12px/1 'IBM Plex Sans',sans-serif;color:#7a7466">© 2026 Emma Thelineau</div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  tocIds = ["contexte-stage","analyse-existante","refonte-identite","refonte-hero","refonte-features","refonte-quisuisje","refonte-avis","version-finale","deux-versions"];
+  tocS = ["Contexte","Audit de marque","Refonte identité","Hero","Features","Qui suis-je","Avis & footer","Version finale","Version numéro 2"];
+  tocRow = React.createRef();
+  navBottom() { const nav = document.querySelector('[data-toc-nav]'); return nav ? nav.getBoundingClientRect().bottom : 0; }
+  tocGo(i, e) {
+    if (e) e.preventDefault();
+    const el = document.getElementById(this.tocIds[i]); if (!el) return;
+    this.tocLock = i; clearTimeout(this.tocLockT);
+    this.setState({ tA: i }, () => this.tocSync());
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.navBottom() - 12, behavior: 'smooth' });
+    this.tocLockT = setTimeout(() => { this.tocLock = null; this.tocScroll(); }, 1200);
+  }
+  tocScroll = () => {
+    if (this.tocRaf) return;
+    this.tocRaf = requestAnimationFrame(() => {
+      this.tocRaf = null;
+      if (this.tocLock != null) { clearTimeout(this.tocLockT); this.tocLockT = setTimeout(() => { this.tocLock = null; this.tocScroll(); }, 150); const max0 = document.documentElement.scrollHeight - window.innerHeight; const p0 = max0 > 0 ? Math.min(1, Math.max(0, window.scrollY / max0)) : 0; this.setState({ tP: p0 }); return; }
+      const st = this.state || {};
+      const off = this.navBottom() + 40; let a = -1;
+      this.tocIds.forEach((id, i) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= off) a = i; });
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (max > 0 && window.scrollY >= max - 4) a = this.tocIds.length - 1;
+      if (a !== st.tA || Math.abs(p - (st.tP || 0)) > 0.003) this.setState({ tA: a, tP: p }, () => this.tocSync());
+    });
+  };
+  tocInit() { window.addEventListener('scroll', this.tocScroll, { passive: true }); window.addEventListener('resize', this.tocScroll); this.tocScroll(); }
+  tocCleanup() { window.removeEventListener('scroll', this.tocScroll); window.removeEventListener('resize', this.tocScroll); }
+  tocSync() {
+    const a = (this.state || {}).tA;
+    if (this._lastA === a) return;
+    this._lastA = a;
+    const row = this.tocRow.current; if (!row) return;
+    const chip = row.querySelectorAll('a')[a];
+    if (chip) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
+  }
+  tocVals() {
+    const st = this.state || {}; const a = st.tA ?? -1, p = st.tP || 0;
+    return {
+      tocRow: this.tocRow,
+      tocItems: this.tocS.map((s, i) => {
+        const on = i === a, done = i < a;
+        return { n: String(i + 1).padStart(2, '0'), s, go: (e) => this.tocGo(i, e),
+          chip: { flex: 'none', padding: '7px 12px', borderRadius: '999px', font: "500 13px/1 'IBM Plex Sans',sans-serif", letterSpacing: '0', textDecoration: 'none', background: on ? '#14507A' : 'transparent', color: on ? '#fff' : done ? '#9a9387' : '#413d35', border: '1px solid ' + (on ? '#14507A' : '#e4dfd2'), transition: 'background .2s, color .2s' } };
+      }),
+      tocProg: { position: 'absolute', left: 0, bottom: '-1px', height: '3px', width: (p * 100).toFixed(1) + '%', background: '#14507A', transition: 'width .15s linear' },
+    };
+  }
+  renderVals() { return this.tocVals(); }
+
+  componentWillUnmount() { this.tocCleanup(); (this.vidIOs || []).forEach(o => o.disconnect()); }
+  setupVideos() {
+    document.querySelectorAll('video[data-rate]').forEach(v => {
+      if (v.__dcReady) return; v.__dcReady = true;
+      const r = +v.dataset.rate; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = false; v.pause();
+      const set = () => { v.defaultPlaybackRate = r; v.playbackRate = r; }; set();
+      let started = false, vis = false;
+      const go = () => { if (!vis) return; set(); const p = v.play(); if (p) p.catch(() => {}); };
+      v.addEventListener('loadedmetadata', set); v.addEventListener('play', set);
+      v.addEventListener('loadeddata', go); v.addEventListener('canplay', () => { if (v.paused) go(); });
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        vis = en.isIntersecting;
+        if (vis) { if (!started || v.hasAttribute('data-restart')) { try { v.currentTime = 0; } catch (e) {} started = true; } go(); }
+        else v.pause();
+      }), { threshold: Math.min(+(v.dataset.threshold || 0.4), 0.3) });
+      io.observe(v.parentElement || v); (this.vidIOs = this.vidIOs || []).push(io);
+    });
+  }
+  componentDidUpdate() { this.setupVideos(); this.setupReveal(); }
+  setupReveal() {
+    const reveal = (el) => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; el.style.filter = 'blur(0)'; };
+    if (!this.revIO) this.revIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { reveal(e.target); this.revIO.unobserve(e.target); } });
+    }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.__rvReady) return; el.__rvReady = true;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) reveal(el); else this.revIO.observe(el);
+    });
+  }
+  componentDidMount() {
+    this.setupVideos();
+    this.tocInit();
+    this.setupReveal();
+  }
+}
+</script>
+</body>
+</html>
